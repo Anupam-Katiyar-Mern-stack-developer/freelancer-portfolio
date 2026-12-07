@@ -15,7 +15,12 @@ export async function sendMail({to,subject,title,preheader,body}){
  if(!session&&!smtp)return {skipped:true};
  const message={from:{name:env.mailFromName,address:session?.email||env.gmailUser},to,subject,html:shell({title,preheader,body}),attachments:existsSync(logoPath)?[{filename:'logo.png',path:logoPath,cid:'studio-logo'}]:[]};
  if(session){const mime=await nodemailer.createTransport({streamTransport:true,buffer:true,newline:'windows'}).sendMail(message);const response=await fetch('https://gmail.googleapis.com/gmail/v1/users/me/messages/send',{method:'POST',headers:{Authorization:`Bearer ${session.accessToken}`,'Content-Type':'application/json'},body:JSON.stringify({raw:mime.message.toString('base64url')}),signal:AbortSignal.timeout(20000)});if(!response.ok)throw new Error('Gmail did not accept the email');return response.json();}
- return smtp.sendMail(message);
+ try{return await smtp.sendMail(message);}catch(error){
+  if(error.code==='EAUTH'||error.responseCode===535||/535-5\.7\.8|BadCredentials/i.test(error.message||'')){
+   throw new Error('Gmail rejected the SMTP login. Check that GMAIL_USER is the sending Gmail address and replace GMAIL_APP_PASSWORD in server/.env with a current Google App Password, then restart the server. Do not use your regular Gmail password.');
+  }
+  throw error;
+ }
 }
 export const button=(label,href)=>`<p style="margin:24px 0"><a href="${escapeHtml(href)}" style="display:inline-block;background:#0b6cff;color:white;text-decoration:none;padding:12px 20px;border-radius:10px">${escapeHtml(label)}</a></p>`;
 export const kv=(label,value)=>`<div>${escapeHtml(label)}: <strong>${escapeHtml(value??'—')}</strong></div>`;
