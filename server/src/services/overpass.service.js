@@ -8,9 +8,10 @@ const defaultEndpoints = [
 
 export async function queryBusinesses(query, request = fetch) {
   const endpoints = [...new Set([
+    defaultEndpoints[0],
     process.env.LEAD_OVERPASS_URL,
     ...(process.env.LEAD_OVERPASS_FALLBACK_URLS || '').split(',').map(value => value.trim()),
-    ...defaultEndpoints,
+    ...defaultEndpoints.slice(1),
   ].filter(Boolean))];
   const failures = [];
   for (const endpoint of endpoints) {
