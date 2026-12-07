@@ -1,0 +1,11 @@
+BEGIN;
+ALTER TABLE business_leads ADD COLUMN IF NOT EXISTS "expiresAt" TIMESTAMPTZ;
+UPDATE business_leads SET "expiresAt"="createdAt"+INTERVAL '24 hours' WHERE "expiresAt" IS NULL;
+ALTER TABLE business_leads ALTER COLUMN "expiresAt" SET DEFAULT NOW()+INTERVAL '24 hours';
+ALTER TABLE business_leads ALTER COLUMN "expiresAt" SET NOT NULL;
+ALTER TABLE business_leads ADD COLUMN IF NOT EXISTS "pitchedAt" TIMESTAMPTZ;
+ALTER TABLE business_leads ADD COLUMN IF NOT EXISTS "pitchMethod" TEXT;
+ALTER TABLE business_leads ADD COLUMN IF NOT EXISTS "lastReadMessageId" INTEGER NOT NULL DEFAULT 0;
+ALTER TABLE business_leads ADD COLUMN IF NOT EXISTS "lastInboxSyncAt" TIMESTAMPTZ;
+CREATE INDEX IF NOT EXISTS lead_expiry_idx ON business_leads("expiresAt");
+COMMIT;

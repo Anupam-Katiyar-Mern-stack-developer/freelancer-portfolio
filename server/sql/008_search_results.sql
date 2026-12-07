@@ -1,0 +1,3 @@
+BEGIN;
+ALTER TABLE lead_searches ADD COLUMN IF NOT EXISTS "lastResult" JSONB NOT NULL DEFAULT '{}'::jsonb;
+COMMIT;

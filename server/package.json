@@ -1,0 +1,38 @@
+{
+  "name": "anukode-studio-server",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "leads:enrich": "node migration/enrich-leads.js",
+    "test": "node --test",
+    "dev": "nodemon src/server.js",
+    "start": "node src/server.js",
+    "db:create": "node migration/create-database.js",
+    "db:init": "npm run db:migrate && node migration/seed.js",
+    "db:migrate": "node migration/migrate.js"
+  },
+  "dependencies": {
+    "@aws-sdk/client-s3": "^3.0.0",
+    "bcryptjs": "^3.0.0",
+    "compression": "^1.7.0",
+    "cors": "^2.8.5",
+    "dotenv": "^17.0.0",
+    "express": "^5.0.0",
+    "express-rate-limit": "^8.0.0",
+    "helmet": "^8.0.0",
+    "jsonwebtoken": "^9.0.0",
+    "morgan": "^1.10.0",
+    "multer": "^2.0.0",
+    "nodemailer": "^7.0.0",
+    "razorpay": "^2.9.0",
+    "sharp": "^0.34.0",
+    "slugify": "^1.6.0",
+    "pg": "^8.13.0",
+    "sequelize": "^6.37.0"
+  },
+  "devDependencies": {
+    "nodemon": "^3.1.0",
+    "mongodb": "^6.20.0"
+  }
+}
