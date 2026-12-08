@@ -14,6 +14,7 @@ export const selectHomeContent = createSelector(
   [selectPublicSettings, selectPublicProjects, selectPublicServices, selectPublicSkills, selectPublicTestimonials],
   (settings, projects, services, skills, testimonials) => ({
     settings,
+    skills,
     projects: projects.slice(0, 4),
     services: services.slice(0, 3),
     technologies: skills.slice(0, 6).map(skill => skill.name),

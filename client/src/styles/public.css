@@ -1314,6 +1314,10 @@
     scroll-behavior: auto !important;
     transition: none !important;
   }
+  .public-skill-meter > span {
+    animation: none;
+    transform: scaleX(1);
+  }
 }
 .public-project-filters {
   display: flex;
@@ -1336,6 +1340,104 @@
 .experience-qualification-section {
   background: #f0f1e9;
   border-block: 1px solid var(--public-line);
+}
+.public-skills-section {
+  background: #f0f1e9;
+  border-block: 1px solid var(--public-line);
+}
+.public-skill-groups {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 20px;
+}
+.public-skill-group {
+  padding: 24px;
+  border: 1px solid #e0e4d8;
+  border-radius: 10px;
+  background: #fffefa;
+}
+.public-skill-group > header {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding-bottom: 18px;
+  border-bottom: 1px solid var(--public-line);
+}
+.public-skill-icon {
+  display: grid;
+  width: 40px;
+  height: 40px;
+  place-items: center;
+  border-radius: 9px;
+  background: #edf1e7;
+  color: #55704b;
+}
+.public-skill-group header .public-eyebrow {
+  margin: 0 0 3px;
+  font-size: 8px;
+}
+.public-skill-group header h3 {
+  color: var(--forest);
+  font-size: 16px;
+  font-weight: 550;
+}
+.public-skill-count {
+  margin-left: auto;
+  color: #9ba58e;
+  font-size: 11px;
+}
+.public-skill-list {
+  display: grid;
+  gap: 17px;
+  padding-top: 19px;
+}
+.public-skill-item-heading {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin-bottom: 8px;
+}
+.public-skill-item-heading strong {
+  color: #34473b;
+  font-size: 12px;
+  font-weight: 550;
+}
+.public-skill-item-heading > span {
+  color: #78866d;
+  font-size: 10px;
+}
+.public-skill-meter {
+  height: 5px;
+  overflow: hidden;
+  border-radius: 99px;
+  background: #e8ece3;
+}
+.public-skill-meter > span {
+  display: block;
+  width: var(--skill-progress);
+  height: 100%;
+  border-radius: inherit;
+  background: linear-gradient(90deg, #728b5b, #b7ce91);
+  transform: scaleX(0);
+  transform-origin: left;
+  animation: skill-meter-fill 850ms cubic-bezier(0.2, 0.75, 0.25, 1) forwards;
+  animation-delay: var(--skill-delay, 0ms);
+}
+@keyframes skill-meter-fill {
+  to { transform: scaleX(1); }
+}
+.public-skills-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  margin-top: 25px;
+}
+.public-skills-link svg {
+  transition: transform 0.2s ease;
+}
+.public-skills-link:hover svg {
+  transform: translate(2px, -2px);
 }
 .experience-qualification-grid {
   display: grid;
@@ -1376,6 +1478,9 @@
   margin-left: auto;
 }
 @media (max-width: 800px) {
+  .public-skill-groups {
+    grid-template-columns: 1fr;
+  }
   .experience-qualification-grid {
     grid-template-columns: 1fr;
     gap: 32px;
