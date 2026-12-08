@@ -2,7 +2,7 @@ import { useState } from "react";
 import { useForm } from "react-hook-form";
 import { useSelector } from "react-redux";
 import { selectPublicSettings } from "../../store/selectors/site.selectors.js";
-import { ArrowUpRight } from "lucide-react";
+import { ArrowUpRight, Github, Linkedin, Phone } from "lucide-react";
 import PageBanner from "../../components/common/PageBanner.jsx";
 import Button from "../../components/common/Button.jsx";
 import PublicField from "../../components/common/public/PublicField.jsx";
@@ -24,7 +24,7 @@ export default function ContactPage() {
   return <>
     <PageBanner eyebrow="LET’S START A CONVERSATION" title={<>Something in mind?<br />Let’s <em>make it happen.</em></>} description="A new product, a better website or a problem you haven’t quite figured out. I’d love to hear about it." />
     <section className="public-section"><div className="container-shell public-contact-grid">
-      <div className="public-contact-info"><h2>Every great project<br />starts with hello.</h2><p>Tell me a little about what you’re working on. We’ll start with a conversation about your goals, timeline and what a good outcome looks like.</p><p>No commitments. No payment to start a conversation.</p><div className="public-contact-details">{settings.email && <div><small>EMAIL ME</small><a href={`mailto:${settings.email}`}>{settings.email} ↗</a></div>}<div><small>BASED IN</small><p>{settings.location || "India"} · Available for remote work</p></div>{settings.github && <div><small>FIND MY CODE</small><a href={settings.github} target="_blank" rel="noreferrer">GitHub ↗</a></div>}</div></div>
+      <div className="public-contact-info"><h2>Every great project<br />starts with hello.</h2><p>Tell me a little about what you’re working on. We’ll start with a conversation about your goals, timeline and what a good outcome looks like.</p><p>No commitments. No payment to start a conversation.</p><div className="public-contact-details">{settings.email && <div><small>EMAIL ME</small><a href={`mailto:${settings.email}`}>{settings.email} ↗</a></div>}{settings.phone && <div><small>CALL ME</small><a href={`tel:${settings.phone.replace(/[^+\d]/g, "")}`}><Phone size={14} aria-hidden="true" /> {settings.phone}</a></div>}<div><small>BASED IN</small><p>{settings.location || "India"} · Available for remote work</p></div>{(settings.github || settings.linkedin) && <div><small>FIND ME ONLINE</small><div className="contact-social-links">{settings.github && <a href={settings.github} target="_blank" rel="noreferrer" aria-label="GitHub profile"><Github size={19} /><span>GitHub</span><ArrowUpRight size={13} /></a>}{settings.linkedin && <a href={settings.linkedin} target="_blank" rel="noreferrer" aria-label="LinkedIn profile"><Linkedin size={19} /><span>LinkedIn</span><ArrowUpRight size={13} /></a>}</div></div>}</div></div>
       <form onSubmit={handleSubmit(submit)} className="public-contact-form">
         <PublicField label="Your name" autoComplete="name" required {...register("name", { required: "Please enter your name", validate: value => !!value.trim() || "Please enter your name" })} error={errors.name?.message} disabled={action.loading} />
         <PublicField label="Email address" type="email" autoComplete="email" required {...register("email", { required: "Please enter your email" })} error={errors.email?.message} disabled={action.loading} />

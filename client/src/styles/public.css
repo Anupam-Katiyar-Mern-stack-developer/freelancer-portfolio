@@ -990,6 +990,32 @@
   font-size: 13px;
   color: var(--forest);
 }
+.public-contact-details a {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+}
+.contact-social-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-top: 10px;
+}
+.contact-social-links a {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  padding: 9px 12px;
+  border: 1px solid var(--public-line);
+  border-radius: 6px;
+  background: #fffefa;
+  transition: border-color 0.2s ease, color 0.2s ease, transform 0.2s ease;
+}
+.contact-social-links a:hover {
+  color: #55784d;
+  border-color: #bfc9b9;
+  transform: translateY(-2px);
+}
 .public-contact-form {
   padding: 35px;
   background: #fffefa;
