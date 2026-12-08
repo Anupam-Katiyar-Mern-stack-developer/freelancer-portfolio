@@ -1,6 +1,6 @@
 import pool, { connectDatabase } from "./config/database.js";
 import { env } from "./config/env.js";
-import { seedBaseData } from "./seed.js";
+
 import { startLeadScheduler } from "./services/lead-search.service.js";
 
 async function start() {
