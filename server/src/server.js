@@ -12,7 +12,7 @@ async function start() {
 
   await connectDatabase();
   console.log("[db] PostgreSQL connected");
-  await seedBaseData();
+
 
   const { default: app } = await import("./app.js");
   const server = app.listen(port, () => {
