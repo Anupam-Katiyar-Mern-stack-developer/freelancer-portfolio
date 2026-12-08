@@ -10,6 +10,9 @@ const connectionSettings = {
         user: process.env.PGUSER || "postgres",
         password: process.env.PGPASSWORD,
         database: process.env.PGDATABASE || "anukode_studio",
+        ssl: {
+          rejectUnauthorized: false,
+        },
       }),
 };
 
@@ -26,7 +29,11 @@ export async function connectDatabase() {
 }
 
 export async function createDatabase() {
-  const connection = { ...connectionSettings, database: "postgres", connectionTimeoutMillis: 5000 };
+  const connection = {
+    ...connectionSettings,
+    database: "postgres",
+    connectionTimeoutMillis: 5000,
+  };
   let databaseName = process.env.PGDATABASE || "anukode_studio";
   if (connection.connectionString) {
     const url = new URL(connection.connectionString);
@@ -38,12 +45,20 @@ export async function createDatabase() {
   const client = new pg.Client(connection);
   try {
     await client.connect();
-    const exists = await client.query("SELECT 1 FROM pg_database WHERE datname = $1", [databaseName]);
-    if (!exists.rowCount) await client.query(`CREATE DATABASE "${databaseName.replaceAll('"', '""')}"`);
+    const exists = await client.query(
+      "SELECT 1 FROM pg_database WHERE datname = $1",
+      [databaseName],
+    );
+    if (!exists.rowCount)
+      await client.query(
+        `CREATE DATABASE "${databaseName.replaceAll('"', '""')}"`,
+      );
     console.log(`[db] Database ready: ${databaseName}`);
-  } finally { await client.end(); }
+  } finally {
+    await client.end();
+  }
 }
 
-pool.on("error", error => {
+pool.on("error", (error) => {
   console.error("[db] Idle connection error:", error.message);
 });
